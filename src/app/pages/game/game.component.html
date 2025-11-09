@@ -1,0 +1,84 @@
+<div class="game-container">
+  <div class="game-header">
+    <h1>{{ round }}</h1>
+    <div class="questions-remaining">
+      Questions Remaining: {{ availableQuestions }}
+    </div>
+  </div>
+
+  <div class="game-content">
+    <app-player-score></app-player-score>
+
+    <div class="game-board">
+      <div *ngFor="let category of categories; let catIndex = index" class="category">
+        <div class="category-name">{{ category.name }}</div>
+        <div class="questions-grid">
+          <button
+            *ngFor="let question of category.questions; let qIndex = index"
+            (click)="selectQuestion(catIndex, qIndex)"
+            [class.answered]="isQuestionAnswered(catIndex, qIndex)"
+            [disabled]="isQuestionAnswered(catIndex, qIndex)"
+            class="question-box"
+          >
+            <span *ngIf="!isQuestionAnswered(catIndex, qIndex)" class="question-value">
+              ${{ getValue(catIndex, qIndex) }}
+            </span>
+            <span *ngIf="isQuestionAnswered(catIndex, qIndex)" class="answered-mark">
+              ✓
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button
+        *ngIf="round === 'Jeopardy'"
+        (click)="goToFinal()"
+        class="btn btn-final"
+      >
+        Proceed to Double Jeopardy
+      </button>
+      <button
+        *ngIf="round === 'Double Jeopardy'"
+        (click)="goToFinal()"
+        class="btn btn-final"
+      >
+        Proceed to Final Jeopardy
+      </button>
+    </div>
+  </div>
+
+  <!-- Round Complete Modal -->
+  <div *ngIf="availableQuestions === 0 && !showingQuestion" class="round-complete-modal">
+    <div class="round-modal-content">
+      <h2>{{ round }} Complete!</h2>
+      <p>All questions have been answered.</p>
+
+      <div class="round-modal-buttons">
+        <button
+          *ngIf="round === 'Jeopardy'"
+          (click)="proceedToNextRound()"
+          class="btn btn-proceed-modal"
+        >
+          Continue to Double Jeopardy →
+        </button>
+        <button
+          *ngIf="round === 'Double Jeopardy'"
+          (click)="proceedToNextRound()"
+          class="btn btn-proceed-modal"
+        >
+          Continue to Final Jeopardy →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-question-display
+    *ngIf="showingQuestion && currentQuestionSet"
+    [question]="currentQuestionSet"
+    [multiplier]="multiplier"
+    (close)="closeQuestion()"
+    (marked)="markAnswered()"
+  ></app-question-display>
+</div>

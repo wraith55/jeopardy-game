@@ -1,0 +1,54 @@
+<div class="modal-overlay" >
+  <div class="question-modal">
+    <div class="modal-header">
+      <h2>{{ question.category.name }}</h2>
+      <span class="modal-value">${{ getValue() }}</span>
+    </div>
+
+    <div class="modal-content">
+      <!-- Question Display -->
+      <div *ngIf="showQuestion && !showAnswer" class="question-section" >
+        <div class="question-label">Question:</div>
+        <div class="question-text">
+          {{ question.question.question }}
+        </div>
+      </div>
+
+      <!-- Answer Display -->
+      <div *ngIf="showAnswer" class="answer-section">
+        <div class="answer-label">Answer:</div>
+        <div class="answer-text">
+          {{ question.question.answer }}
+        </div>
+      </div>
+
+      <!-- Initial State -->
+      <div *ngIf="!showQuestion && !showAnswer" class="loading-section">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button
+        *ngIf="showQuestion && !showAnswer"
+        (click)="displayAnswer()"
+        class="btn btn-reveal"
+      >
+        Reveal Answer
+      </button>
+      <button
+        *ngIf="showAnswer"
+        (click)="markQuestionAnswered()"
+        class="btn btn-marked"
+      >
+        Mark as Answered
+      </button>
+      <button
+        (click)="closeQuestion()"
+        class="btn btn-close"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</div>

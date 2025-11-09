@@ -1,0 +1,377 @@
+.final-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+  color: white;
+}
+
+.final-header {
+  background: rgba(0, 26, 77, 0.9);
+  padding: 20px;
+  border-bottom: 3px solid #FFD700;
+  text-align: center;
+}
+
+.final-header h1 {
+  margin: 0;
+  color: #FFD700;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.final-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+.final-content.full-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.setup-section,
+.betting-section,
+.response-section {
+  background: rgba(0, 50, 100, 0.8);
+  border: 2px solid #FFD700;
+  border-radius: 10px;
+  padding: 25px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.setup-section h2,
+.betting-section h2,
+.response-section h2 {
+  color: #FFD700;
+  margin-top: 0;
+  text-align: center;
+  font-size: 1.5em;
+}
+
+.setup-info {
+  background: rgba(0, 100, 0, 0.2);
+  border: 2px solid #00ff00;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  color: #00ff00;
+}
+
+.setup-info p {
+  margin: 0;
+}
+
+.input-group,
+.bet-input-group,
+.response-input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label,
+.bet-input-group label,
+.response-input-group label {
+  color: #FFD700;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.input-field,
+.bet-input,
+.response-input {
+  padding: 10px;
+  background: #002a66;
+  border: 2px solid #FFD700;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.input-field:focus,
+.bet-input:focus,
+.response-input:focus {
+  outline: none;
+  background: #003d99;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.input-field::placeholder,
+.bet-input::placeholder,
+.response-input::placeholder {
+  color: rgba(255, 215, 0, 0.6);
+}
+
+.category-display {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.category-label {
+  color: #FFD700;
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.category-name {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #00ff00;
+}
+
+.current-player,
+.current-response {
+  background: rgba(0, 26, 77, 0.9);
+  border: 2px solid #FFD700;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.player-label,
+.player-name {
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 1.3em;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.player-max-score,
+.player-bet {
+  color: #ccc;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.betting-buttons,
+.response-buttons,
+.response-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.progress {
+  text-align: center;
+  color: #FFD700;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 12px 25px;
+  background: #FFD700;
+  color: #001a4d;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1em;
+}
+
+.btn:hover:not(:disabled) {
+  background: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+.btn:disabled {
+  background: #999;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-nav {
+  flex: 1;
+  padding: 10px 15px;
+  font-size: 0.95em;
+}
+
+.btn-proceed {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.btn-large {
+  padding: 20px 50px;
+  font-size: 1.3em;
+}
+
+.btn-correct {
+  background: #00aa00;
+  color: white;
+  flex: 1;
+}
+
+.btn-correct:hover:not(:disabled) {
+  background: #00ff00;
+}
+
+.btn-incorrect {
+  background: #cc0000;
+  color: white;
+  flex: 1;
+}
+
+.btn-incorrect:hover:not(:disabled) {
+  background: #ff0000;
+}
+
+.question-display {
+  background: rgba(0, 50, 100, 0.8);
+  border: 4px solid #FFD700;
+  border-radius: 15px;
+  padding: 50px;
+  max-width: 800px;
+  width: 90%;
+  text-align: center;
+}
+
+.final-category {
+  color: #FFD700;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.final-question {
+  font-size: 2.5em;
+  color: white;
+  line-height: 1.5;
+  font-weight: 500;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.response-info {
+  background: rgba(0, 26, 77, 0.9);
+  border: 2px solid #FFD700;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.response-category {
+  color: #FFD700;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.response-question {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+.response-answer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(0, 50, 100, 0.5);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.answer-label {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.answer-text {
+  color: #00ff00;
+  font-weight: bold;
+  flex: 1;
+}
+
+.results-section {
+  background: rgba(0, 50, 100, 0.8);
+  border: 4px solid #FFD700;
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+}
+
+.results-section h1 {
+  color: #FFD700;
+  margin: 0 0 30px 0;
+  font-size: 2.5em;
+}
+
+.winner-section {
+  margin-bottom: 30px;
+}
+
+.winner-section h2 {
+  color: #00ff00;
+  font-size: 2em;
+  margin: 0 0 10px 0;
+}
+
+.winner-score {
+  color: #FFD700;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.final-standings {
+  margin-bottom: 30px;
+}
+
+.final-standings h3 {
+  color: #FFD700;
+  margin: 0 0 15px 0;
+}
+
+.standings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.standing-item {
+  background: rgba(0, 26, 77, 0.9);
+  border: 2px solid #FFD700;
+  padding: 12px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.standing-item.winner {
+  border: 3px solid #00ff00;
+  background: rgba(0, 100, 0, 0.3);
+}
+
+.standing-name {
+  font-weight: bold;
+  color: white;
+}
+
+.standing-score {
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.btn-restart {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 1.1em;
+}

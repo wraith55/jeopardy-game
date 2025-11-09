@@ -1,0 +1,164 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.question-modal {
+  background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+  border: 4px solid #FFD700;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  max-width: 800px;
+  width: 90%;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  background: #FFD700;
+  color: #001a4d;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #001a4d;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.modal-value {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.modal-content {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  overflow-y: auto;
+}
+
+.question-section,
+.answer-section,
+.loading-section {
+  width: 100%;
+  text-align: center;
+}
+
+.question-label,
+.answer-label {
+  font-size: 1.2em;
+  color: #FFD700;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.question-text,
+.answer-text {
+  font-size: 2em;
+  color: white;
+  line-height: 1.5;
+  font-weight: 500;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 20px 0;
+}
+
+.answer-text {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.loading-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 215, 0, 0.3);
+  border-top: 4px solid #FFD700;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  background: rgba(0, 26, 77, 0.9);
+  border-top: 3px solid #FFD700;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 25px;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.btn-reveal {
+  background: #FFD700;
+  color: #001a4d;
+}
+
+.btn-reveal:hover {
+  background: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+.btn-marked {
+  background: #00cc00;
+  color: white;
+}
+
+.btn-marked:hover {
+  background: #00ff00;
+  transform: scale(1.05);
+}
+
+.btn-close {
+  background: #999;
+  color: white;
+}
+
+.btn-close:hover {
+  background: #ccc;
+  color: #001a4d;
+}

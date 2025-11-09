@@ -1,0 +1,195 @@
+<div class="final-container">
+  <div class="final-header">
+    <h1>FINAL JEOPARDY</h1>
+  </div>
+
+  <!-- Setup Phase -->
+  <div *ngIf="phase === 'setup'" class="final-content">
+    <div class="setup-section">
+      <h2>Final Jeopardy Setup</h2>
+
+      <div *ngIf="!finalQuestion.question || finalQuestion.question === 'Enter question'" class="setup-info">
+        <p><strong>No question loaded from CSV.</strong> You can enter one here, or click "Continue" to skip.</p>
+      </div>
+
+      <div class="input-group">
+        <label>Category:</label>
+        <input
+          type="text"
+          [(ngModel)]="finalQuestion.category"
+          placeholder="Enter category"
+          class="input-field"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Question:</label>
+        <textarea
+          [(ngModel)]="finalQuestion.question"
+          placeholder="Enter question"
+          class="input-field"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Answer:</label>
+        <textarea
+          [(ngModel)]="finalQuestion.answer"
+          placeholder="Enter answer"
+          class="input-field"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <button
+        (click)="setupQuestion()"
+        [disabled]="!finalQuestion.category || !finalQuestion.question || !finalQuestion.answer"
+        class="btn btn-proceed"
+      >
+        Continue to Betting
+      </button>
+    </div>
+  </div>
+
+  <!-- Betting Phase -->
+  <div *ngIf="phase === 'betting'" class="final-content">
+    <app-player-score></app-player-score>
+
+    <div class="betting-section">
+      <h2>Betting Phase</h2>
+      <div class="category-display">
+        <div class="category-label">Category:</div>
+        <div class="category-name">{{ finalQuestion.category }}</div>
+      </div>
+
+      <div class="current-player">
+        <div class="player-label">{{ getCurrentBetPlayer().name }}'s Bet</div>
+        <div class="player-max-score">Maximum: ${{ maxBet() }}</div>
+
+        <div class="bet-input-group">
+          <label>Wager:</label>
+          <input
+            type="number"
+            [(ngModel)]="getCurrentBet()!.bet"
+            [max]="maxBet()"
+            min="0"
+            class="bet-input"
+          />
+        </div>
+
+        <div class="betting-buttons">
+          <button (click)="previousBetting()" [disabled]="currentPhasePlayer === 0" class="btn btn-nav">
+            ← Previous
+          </button>
+          <button (click)="nextBetting()" class="btn btn-nav">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <div class="progress">
+        {{ currentPhasePlayer + 1 }} of {{ players.length }}
+      </div>
+
+      <button (click)="proceedToQuestion()" class="btn btn-proceed">
+        Show Question
+      </button>
+    </div>
+  </div>
+
+  <!-- Question Display Phase -->
+  <div *ngIf="phase === 'question'" class="final-content full-screen">
+    <div class="question-display">
+      <div class="final-category">{{ finalQuestion.category }}</div>
+      <div class="final-question">
+        {{ finalQuestion.question }}
+      </div>
+    </div>
+
+    <button (click)="proceedToResponses()" class="btn btn-large">
+      Proceed to Responses
+    </button>
+  </div>
+
+  <!-- Response Phase -->
+  <div *ngIf="phase === 'response'" class="final-content">
+    <app-player-score></app-player-score>
+
+    <div class="response-section">
+      <h2>Player Responses</h2>
+
+      <div class="response-info">
+        <div class="response-category">{{ finalQuestion.category }}</div>
+        <div class="response-question">{{ finalQuestion.question }}</div>
+        <div class="response-answer">
+          <span class="answer-label">Answer:</span>
+          <span class="answer-text">{{ finalQuestion.answer }}</span>
+        </div>
+      </div>
+
+      <div class="current-response">
+        <div class="player-name">{{ getCurrentResponsePlayer().name }}</div>
+        <div class="player-bet">Bet: ${{ getCurrentResponse()!.bet }}</div>
+
+        <div class="response-input-group">
+          <label>Their Response:</label>
+          <textarea
+            [(ngModel)]="getCurrentResponse()!.response"
+            placeholder="Enter player's response"
+            class="response-input"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="response-buttons">
+          <button (click)="markCorrect()" class="btn btn-correct">✓ Correct</button>
+          <button (click)="markIncorrect()" class="btn btn-incorrect">✗ Incorrect</button>
+        </div>
+
+        <div class="response-nav">
+          <button (click)="previousResponse()" [disabled]="currentPhasePlayer === 0" class="btn btn-nav">
+            ← Previous
+          </button>
+          <button (click)="nextResponse()" class="btn btn-nav">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <div class="progress">
+        {{ currentPhasePlayer + 1 }} of {{ players.length }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Phase -->
+  <div *ngIf="phase === 'results'" class="final-content full-screen">
+    <div class="results-section">
+      <h1>GAME OVER</h1>
+
+      <div class="winner-section">
+        <h2>🎉 Winner: {{ getWinner().name }}</h2>
+        <div class="winner-score">Final Score: ${{ getWinner().score }}</div>
+      </div>
+=
+      <div class="final-standings">
+        <h3>Final Standings:</h3>
+        <div class="standings-list">
+          <div
+            *ngFor="let player of players"
+            class="standing-item"
+            [class.winner]="player.id == getWinner().id"
+          >
+            <span class="standing-name">{{ player.name }}</span>
+            <span class="standing-score">${{ player.score }}</span>
+          </div>
+        </div>
+      </div>
+
+      <button (click)="endGame()" class="btn btn-restart">
+        Play Again
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="player-scores-container">
+  <div class="scores-header">
+    <h3>Player Scores</h3>
+  </div>
+  <div class="scores-grid">
+    <div *ngFor="let player of players()" class="player-card">
+      <div class="player-name">{{ player.name }}</div>
+
+      <!-- Display Mode -->
+      <div *ngIf="editingPlayerId !== player.id" class="player-score-display">
+        <div class="score-value">{{ scores()[player.id] }}</div>
+        <button (click)="startEditing(player)" class="btn-edit">Edit Score</button>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editingPlayerId === player.id" class="player-score-edit">
+        <!-- Absolute Mode -->
+        <div *ngIf="!showDelta" class="edit-section">
+          <label>New Score:</label>
+          <input type="number" [value]="editingScore" class="score-input" />
+        </div>
+
+        <!-- Delta Mode -->
+        <div *ngIf="showDelta" class="edit-section">
+          <label>Add/Subtract Points:</label>
+          <input type="number" [(ngModel)]="editingDelta" class="score-input" />
+        </div>
+
+        <div class="quick-buttons">
+          <button
+            (click)="toggleScoreBump(player.id, 100)"
+            class="btn-quick"
+            title="Quick add 100"
+          >
+            +100
+          </button>
+          <button
+            (click)="toggleScoreBump(player.id, 500)"
+            class="btn-quick"
+            title="Quick add 500"
+          >
+            +500
+          </button>
+          <button
+            (click)="toggleScoreBump(player.id, -100)"
+            class="btn-quick"
+            title="Quick subtract 100"
+          >
+            -100
+          </button>
+          <button
+            (click)="toggleScoreBump(player.id, -500)"
+            class="btn-quick"
+            title="Quick subtract 500"
+          >
+            -500
+          </button>
+        </div>
+
+        <div class="edit-buttons">
+          <button (click)="toggleDeltaMode()" class="btn-toggle">
+            {{ showDelta ? 'Absolute' : 'Delta' }}
+          </button>
+          <button (click)="saveScore()" class="btn-save">Save</button>
+          <button (click)="cancelEditing()" class="btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

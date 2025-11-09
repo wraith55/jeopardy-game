@@ -1,0 +1,80 @@
+<div class="setup-container">
+  <div class="setup-content">
+    <h1>JEOPARDY GAME SETUP</h1>
+
+    <div class="setup-section">
+      <h2>Players</h2>
+      <div class="players-input">
+        <div *ngFor="let name of playerNames(); let i = index" class="player-row">
+          <input
+            type="text"
+            [value]="playerNames()[i]"
+            placeholder="Player {{ i + 1 }} Name"
+            class="player-input"
+            (blur)="updatePlayerName(i, $event)"
+          />
+          <button
+            *ngIf="playerNames().length > 1"
+            (click)="removePlayer(i)"
+            class="btn-remove"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+      <button (click)="addPlayer()" class="btn-add-player">+ Add Player</button>
+    </div>
+
+    <div class="setup-section">
+      <h2>CSV File Upload</h2>
+      <div class="csv-upload">
+        <input
+          type="file"
+          accept=".csv"
+          (change)="onCsvSelected($event)"
+          id="csvInput"
+          class="csv-input"
+        />
+        <label for="csvInput" class="csv-label">
+          <span *ngIf="!csvLoaded">Choose CSV File</span>
+          <span *ngIf="csvLoaded" class="csv-loaded">✓ {{ csvFileName }}</span>
+        </label>
+      </div>
+      <div class="csv-help">
+        <h3>CSV Format:</h3>
+        <p><strong>The CSV must contain TWO separate sections:</strong></p>
+
+        <h4 style="margin-top: 10px; color: #FFD700;">Section 1: Jeopardy Round</h4>
+        <p>First row: Category names ($100-$500 values)</p>
+        <p>Subsequent rows: $100, "Q: question1|A: answer1", "Q: question2|A: answer2", ...</p>
+
+        <h4 style="margin-top: 10px; color: #FFD700;">Separator:</h4>
+        <p>A line containing "DOUBLE JEOPARDY"</p>
+
+        <h4 style="margin-top: 10px; color: #FFD700;">Section 2: Double Jeopardy Round</h4>
+        <p>Same format as Jeopardy but with different questions ($200-$1000 values)</p>
+
+        <p style="margin-top: 15px;"><strong>Example:</strong></p>
+        <pre>Science,History,Sports
+$100,"Q: What is H2O?|A: Water","Q: Who was the first president?|A: George Washington","Q: How many points is a touchdown?|A: 6"
+$200,"Q: Gold symbol?|A: Au","Q: Titanic sank?|A: 1912","Q: Puck sport?|A: Hockey"
+DOUBLE JEOPARDY
+Science,History,Sports
+$200,"Q: Periodic element 6?|A: Carbon","Q: Year Columbus sailed?|A: 1492","Q: Michael Jordan's team?|A: Chicago Bulls"
+$400,"Q: Speed of light?|A: 300000 km/s","Q: Napoleon's defeat?|A: Waterloo","Q: Tennis balls per can?|A: 3"</pre>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <button
+      (click)="startGame()"
+      class="btn-start"
+      [disabled]="canGameStart()"
+    >
+      Start Game
+    </button>
+  </div>
+</div>
